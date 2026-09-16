@@ -13,7 +13,7 @@ object BuildConfig {
     val MODMENU_VERSION: String = "21.0.0-beta.1"
 
     // https://semver.org/
-    var MOD_VERSION: String = "0.1.1"
+    var MOD_VERSION: String = "0.1.2"
 
     fun createVersionString(project: Project): String {
         val builder = StringBuilder()
