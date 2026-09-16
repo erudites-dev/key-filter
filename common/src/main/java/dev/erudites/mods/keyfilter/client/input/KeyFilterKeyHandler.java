@@ -1,10 +1,10 @@
 package dev.erudites.mods.keyfilter.client.input;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import dev.erudites.mods.keyfilter.client.KeyFilterClientMod;
 import dev.erudites.mods.keyfilter.client.gui.FilteredKeysConfigScreen;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
-import org.lwjgl.glfw.GLFW;
 
 import java.util.function.Consumer;
 
@@ -15,7 +15,7 @@ public final class KeyFilterKeyHandler {
     );
     public static final KeyMapping CONFIG_KEY_MAPPING = new KeyMapping(
         "key.keyfilter.open_config",
-        GLFW.GLFW_KEY_F8,
+        InputConstants.KEY_F8,
         CATEGORY
     );
 
