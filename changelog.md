@@ -5,5 +5,5 @@
 - Fabric API 0.152.1+26.2
 - NeoForge 26.2.x
 
-### Changes (0.1.1)
-- Updated to Minecraft 26.2
+### Changes (0.1.3)
+- Added an option for key conflict checks
