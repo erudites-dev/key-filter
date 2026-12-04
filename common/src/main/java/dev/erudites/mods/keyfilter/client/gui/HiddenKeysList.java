@@ -5,7 +5,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.util.Util;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.ContainerObjectSelectionList;
 import net.minecraft.client.gui.components.FocusableTextWidget;
@@ -83,12 +83,12 @@ public class HiddenKeysList extends ContainerObjectSelectionList<HiddenKeysList.
         }
 
         @Override
-        public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
+        public void renderContent(GuiGraphics graphics, int mouseX, int mouseY, boolean hovered, float a) {
             this.categoryName.setPosition(
                 HiddenKeysList.this.width / 2 - this.categoryName.getWidth() / 2,
                 this.getContentBottom() - this.categoryName.getHeight()
             );
-            this.categoryName.extractRenderState(graphics, mouseX, mouseY, a);
+            this.categoryName.render(graphics, mouseX, mouseY, a);
         }
 
         @Override
@@ -119,7 +119,7 @@ public class HiddenKeysList extends ContainerObjectSelectionList<HiddenKeysList.
             this.lockButton = this.createToggleButton(() -> KeyFilterConfig.get().lockedKeys, KeyEntry::lockMessage);
             this.changeButton = Button.builder(
                 this.key.getTranslatedKeyMessage(),
-                _ -> HiddenKeysList.this.screen.selectedKey = this.key
+                ignored -> HiddenKeysList.this.screen.selectedKey = this.key
             ).bounds(0, 0, CHANGE_BTN_WIDTH, 20).build();
         }
 
@@ -168,7 +168,7 @@ public class HiddenKeysList extends ContainerObjectSelectionList<HiddenKeysList.
         }
 
         @Override
-        public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
+        public void renderContent(GuiGraphics graphics, int mouseX, int mouseY, boolean hovered, float a) {
             this.positionButtons();
             int textMaxWidth = this.changeButton.getX() - this.getContentX() - BTN_GAP * 2;
             this.drawKeyName(graphics, mouseX, mouseY, textMaxWidth);
@@ -188,7 +188,7 @@ public class HiddenKeysList extends ContainerObjectSelectionList<HiddenKeysList.
             this.changeButton.setPosition(changeBtnX, buttonY);
         }
 
-        private void drawKeyName(GuiGraphicsExtractor graphics, int mouseX, int mouseY, int maxWidth) {
+        private void drawKeyName(GuiGraphics graphics, int mouseX, int mouseY, int maxWidth) {
             MutableComponent displayName = Component.translatable(this.key.getName());
             int textColor = TEXT_COLOR_DEFAULT;
             if (this.isDisabled()) {
@@ -205,7 +205,7 @@ public class HiddenKeysList extends ContainerObjectSelectionList<HiddenKeysList.
             int textY = top + this.getHeight() / 2 - LINE_HEIGHT / 2;
             if (textWidth <= maxWidth) {
                 this.wasHoveringText = false;
-                graphics.text(HiddenKeysList.this.minecraft.font, displayName, left, textY, textColor);
+                graphics.drawString(HiddenKeysList.this.minecraft.font, displayName, left, textY, textColor);
                 return;
             }
             int bottom = top + this.getHeight();
@@ -216,7 +216,7 @@ public class HiddenKeysList extends ContainerObjectSelectionList<HiddenKeysList.
             }
             this.wasHoveringText = isHoveringText;
             int scrollOffset = isHoveringText ? this.computeMarqueeOffset(textWidth, maxWidth) : 0;
-            graphics.text(HiddenKeysList.this.minecraft.font, displayName, left - scrollOffset, textY, textColor);
+            graphics.drawString(HiddenKeysList.this.minecraft.font, displayName, left - scrollOffset, textY, textColor);
             graphics.disableScissor();
         }
 
@@ -270,11 +270,11 @@ public class HiddenKeysList extends ContainerObjectSelectionList<HiddenKeysList.
             return false;
         }
 
-        private void renderButtons(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-            this.disableButton.extractRenderState(graphics, mouseX, mouseY, a);
-            this.hideButton.extractRenderState(graphics, mouseX, mouseY, a);
-            this.lockButton.extractRenderState(graphics, mouseX, mouseY, a);
-            this.changeButton.extractRenderState(graphics, mouseX, mouseY, a);
+        private void renderButtons(GuiGraphics graphics, int mouseX, int mouseY, float a) {
+            this.disableButton.render(graphics, mouseX, mouseY, a);
+            this.hideButton.render(graphics, mouseX, mouseY, a);
+            this.lockButton.render(graphics, mouseX, mouseY, a);
+            this.changeButton.render(graphics, mouseX, mouseY, a);
         }
 
         @Override

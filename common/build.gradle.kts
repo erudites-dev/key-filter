@@ -2,7 +2,7 @@ plugins {
     id("multiloader-base")
     id("java-library")
 
-    id("net.fabricmc.fabric-loom") version ("1.19.+")
+    id("net.fabricmc.fabric-loom-remap") version ("1.19.+")
 }
 
 base {
@@ -11,6 +11,7 @@ base {
 
 dependencies {
     minecraft("com.mojang:minecraft:${BuildConfig.MINECRAFT_VERSION}")
+    mappings(loom.officialMojangMappings())
 
     compileOnly("io.github.llamalad7:mixinextras-common:0.5.3")
     annotationProcessor("io.github.llamalad7:mixinextras-common:0.5.3")
@@ -64,3 +65,4 @@ fun exportSourceSet(name: String, sourceSet: SourceSet) {
 exportSourceSet("commonMain", sourceSets["main"])
 
 tasks.jar { enabled = false }
+tasks.remapJar { enabled = false }

@@ -1,6 +1,6 @@
 plugins {
     id("multiloader-platform")
-    id("net.fabricmc.fabric-loom") version("1.19.+")
+    id("net.fabricmc.fabric-loom-remap") version("1.19.+")
 }
 
 base {
@@ -32,10 +32,11 @@ sourceSets.apply {
 
 dependencies {
     minecraft("com.mojang:minecraft:${BuildConfig.MINECRAFT_VERSION}")
-    implementation("net.fabricmc:fabric-loader:${BuildConfig.FABRIC_LOADER_VERSION}")
-    implementation("net.fabricmc.fabric-api:fabric-api:${BuildConfig.FABRIC_API_VERSION}")
+    mappings(loom.officialMojangMappings())
+    modImplementation("net.fabricmc:fabric-loader:${BuildConfig.FABRIC_LOADER_VERSION}")
+    modImplementation("net.fabricmc.fabric-api:fabric-api:${BuildConfig.FABRIC_API_VERSION}")
 
-    compileOnly("com.terraformersmc:modmenu:${BuildConfig.MODMENU_VERSION}")
+    modCompileOnly("com.terraformersmc:modmenu:${BuildConfig.MODMENU_VERSION}")
 }
 
 loom {
@@ -55,11 +56,17 @@ tasks {
 
     jar {
         from(configurationCommonModJava)
+    }
+
+    remapJar {
         destinationDirectory.set(modsDir)
     }
 
     sourcesJar {
-        from(configurationCommonModJava)
+        from(project(":common").sourceSets["main"].allSource)
+    }
+
+    remapSourcesJar {
         destinationDirectory.set(modsDir.map { it.dir("sources") })
     }
 

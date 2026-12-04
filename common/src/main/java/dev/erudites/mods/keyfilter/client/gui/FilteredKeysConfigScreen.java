@@ -3,7 +3,7 @@ package dev.erudites.mods.keyfilter.client.gui;
 import com.mojang.blaze3d.platform.InputConstants;
 import dev.erudites.mods.keyfilter.client.config.KeyFilterConfig;
 import net.minecraft.client.KeyMapping;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.layouts.HeaderAndFooterLayout;
 import net.minecraft.client.gui.layouts.LinearLayout;
@@ -55,19 +55,19 @@ public class FilteredKeysConfigScreen extends Screen {
         LinearLayout footer = this.layout.addToFooter(LinearLayout.horizontal().spacing(FOOTER_BTN_SPACING));
         this.resetLockedButton = footer.addChild(Button.builder(
             Component.translatable("gui.keyfilter.button.reset_locked"),
-            _ -> this.resetSet(KeyFilterConfig.get().lockedKeys)
+            ignored -> this.resetSet(KeyFilterConfig.get().lockedKeys)
         ).width(FOOTER_BTN_WIDTH).build());
         this.resetHiddenButton = footer.addChild(Button.builder(
             Component.translatable("gui.keyfilter.button.reset_hidden"),
-            _ -> this.resetSet(KeyFilterConfig.get().hiddenKeys)
+            ignored -> this.resetSet(KeyFilterConfig.get().hiddenKeys)
         ).width(FOOTER_BTN_WIDTH).build());
         this.resetDisabledButton = footer.addChild(Button.builder(
             Component.translatable("gui.keyfilter.button.reset_disabled"),
-            _ -> this.resetSet(KeyFilterConfig.get().disabledKeys)
+            ignored -> this.resetSet(KeyFilterConfig.get().disabledKeys)
         ).width(FOOTER_BTN_WIDTH).build());
         footer.addChild(Button.builder(
             CommonComponents.GUI_DONE,
-            _ -> this.minecraft.setScreen(this.lastScreen)
+            ignored -> this.minecraft.setScreen(this.lastScreen)
         ).width(FOOTER_BTN_WIDTH).build());
         this.layout.visitWidgets(this::addRenderableWidget);
         this.repositionElements();
@@ -99,12 +99,12 @@ public class FilteredKeysConfigScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    public void render(GuiGraphics graphics, int mouseX, int mouseY, float a) {
         KeyFilterConfig config = KeyFilterConfig.get();
         this.resetLockedButton.active = !config.lockedKeys.isEmpty();
         this.resetHiddenButton.active = !config.hiddenKeys.isEmpty();
         this.resetDisabledButton.active = !config.disabledKeys.isEmpty();
-        super.extractRenderState(graphics, mouseX, mouseY, a);
+        super.render(graphics, mouseX, mouseY, a);
     }
 
     @Override

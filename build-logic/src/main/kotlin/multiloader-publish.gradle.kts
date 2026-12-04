@@ -1,6 +1,7 @@
 import me.modmuss50.mpp.PublishModTask
 import org.gradle.api.file.RegularFile
 import org.gradle.api.provider.Provider
+import org.gradle.api.tasks.bundling.AbstractArchiveTask
 
 plugins {
     id("me.modmuss50.mod-publish-plugin")
@@ -26,7 +27,8 @@ class LoaderArtifact(
     val modLoaderIds: List<String>,
 )
 
-fun loaderJar(path: String): Provider<RegularFile> = project(path).tasks.named<Jar>("jar").flatMap { it.archiveFile }
+fun loaderJar(path: String, task: String = "jar"): Provider<RegularFile> =
+    project(path).tasks.named<AbstractArchiveTask>(task).flatMap { it.archiveFile }
 
 gradle.projectsEvaluated {
     // https://github.com/modmuss50/mod-publish-plugin
@@ -85,7 +87,7 @@ gradle.projectsEvaluated {
         }
 
         val loaders = listOf(
-            LoaderArtifact("fabric", "Fabric", loaderJar(":fabric"), listOf("fabric", "quilt")),
+            LoaderArtifact("fabric", "Fabric", loaderJar(":fabric", "remapJar"), listOf("fabric", "quilt")),
             LoaderArtifact("neoforge", "NeoForge", loaderJar(":neoforge"), listOf("neoforge")),
         ).filter { it.id in loaderIds }
 

@@ -21,7 +21,7 @@ public class KeyFilterNeoForgeClientMod {
         KeyFilterClientMod.initializeConfig(FMLPaths.CONFIGDIR.get());
         modContainer.registerExtensionPoint(
             IConfigScreenFactory.class,
-            (_, lastScreen) -> new FilteredKeysConfigScreen(lastScreen)
+            (container, lastScreen) -> new FilteredKeysConfigScreen(lastScreen)
         );
         modEventBus.addListener(this::onRegisterKeyMappings);
         NeoForge.EVENT_BUS.addListener(this::onClientTickPost);
