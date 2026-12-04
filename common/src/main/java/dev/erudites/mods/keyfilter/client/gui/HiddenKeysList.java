@@ -259,7 +259,7 @@ public class HiddenKeysList extends ContainerObjectSelectionList<HiddenKeysList.
         }
 
         private boolean hasCollision() {
-            if (this.key.isUnbound()) {
+            if (!KeyFilterConfig.get().checkKeyConflicts || this.key.isUnbound()) {
                 return false;
             }
             for (KeyMapping mapping : HiddenKeysList.this.minecraft.options.keyMappings) {

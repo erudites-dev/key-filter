@@ -10,5 +10,6 @@
   "gui.keyfilter.button.disable": "Disable",
   "gui.keyfilter.button.reset_locked": "Reset Locked",
   "gui.keyfilter.button.reset_hidden": "Reset Hidden",
-  "gui.keyfilter.button.reset_disabled": "Reset Disabled"
+  "gui.keyfilter.button.reset_disabled": "Reset Disabled",
+  "gui.keyfilter.button.check_key_conflicts": "Key conflicts: %s"
 }
