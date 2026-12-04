@@ -8,11 +8,10 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.layouts.HeaderAndFooterLayout;
 import net.minecraft.client.gui.layouts.LinearLayout;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.input.KeyEvent;
-import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.Nullable;
+import org.lwjgl.glfw.GLFW;
 
 import java.util.Set;
 
@@ -108,28 +107,28 @@ public class FilteredKeysConfigScreen extends Screen {
     }
 
     @Override
-    public boolean keyPressed(KeyEvent event) {
+    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
         if (this.selectedKey != null) {
-            if (event.isEscape()) {
+            if (keyCode == GLFW.GLFW_KEY_ESCAPE) {
                 this.selectedKey.setKey(InputConstants.UNKNOWN);
             } else {
-                this.selectedKey.setKey(InputConstants.getKey(event));
+                this.selectedKey.setKey(InputConstants.getKey(keyCode, scanCode));
             }
             this.selectedKey = null;
             KeyMapping.resetMapping();
             return true;
         }
-        return super.keyPressed(event);
+        return super.keyPressed(keyCode, scanCode, modifiers);
     }
 
     @Override
-    public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+    public boolean mouseClicked(double mouseX, double mouseY, int button) {
         if (this.selectedKey != null) {
-            this.selectedKey.setKey(InputConstants.Type.MOUSE.getOrCreate(event.button()));
+            this.selectedKey.setKey(InputConstants.Type.MOUSE.getOrCreate(button));
             this.selectedKey = null;
             KeyMapping.resetMapping();
             return true;
         }
-        return super.mouseClicked(event, doubleClick);
+        return super.mouseClicked(mouseX, mouseY, button);
     }
 }

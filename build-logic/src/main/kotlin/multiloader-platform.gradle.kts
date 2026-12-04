@@ -18,7 +18,7 @@ tasks {
                 .replace("(?<=\\D)-".toRegex(), "."), // fabric snapshot test
             "minecraft_version_maven" to BuildConfig.MINECRAFT_VERSION_MAVEN,
             "fabric_loader_version" to BuildConfig.FABRIC_LOADER_VERSION,
-            "fabric_api_version" to BuildConfig.FABRIC_API_VERSION,
+            "fabric_api_version" to BuildConfig.FABRIC_API_VERSION_MIN,
             "neoforge_version" to BuildConfig.NEOFORGE_VERSION
         )
 

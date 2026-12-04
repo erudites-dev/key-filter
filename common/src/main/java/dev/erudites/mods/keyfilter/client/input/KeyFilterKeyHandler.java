@@ -10,9 +10,7 @@ import java.util.function.Consumer;
 
 public final class KeyFilterKeyHandler {
 
-    public static final KeyMapping.Category CATEGORY = KeyMapping.Category.register(
-        KeyFilterClientMod.id(KeyFilterClientMod.MODID)
-    );
+    public static final String CATEGORY = "key.categories." + KeyFilterClientMod.MODID;
     public static final KeyMapping CONFIG_KEY_MAPPING = new KeyMapping(
         "key.keyfilter.open_config",
         GLFW.GLFW_KEY_F8,

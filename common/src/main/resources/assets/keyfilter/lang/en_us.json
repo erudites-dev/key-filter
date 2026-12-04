@@ -1,5 +1,5 @@
 {
-  "key.category.keyfilter.keyfilter": "Key Filter",
+  "key.categories.keyfilter": "Key Filter",
   "key.keyfilter.open_config": "Open Key Filter Config",
   "gui.keyfilter.config.title": "Key Filter Configuration",
   "gui.keyfilter.button.lock": "Lock",

@@ -1,5 +1,5 @@
 {
-  "key.category.keyfilter.keyfilter": "Key Filter",
+  "key.categories.keyfilter": "Key Filter",
   "key.keyfilter.open_config": "Key Filter 설정 열기",
   "gui.keyfilter.config.title": "Key Filter 설정",
   "gui.keyfilter.button.lock": "잠금",
