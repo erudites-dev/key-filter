@@ -20,6 +20,8 @@ public class FilteredKeysConfigScreen extends Screen {
 
     private static final int FOOTER_BTN_WIDTH = 100;
     private static final int FOOTER_BTN_SPACING = 8;
+    private static final int CONFLICT_CHECK_BTN_WIDTH = 130;
+    private static final int HEADER_PADDING = 8;
 
     private final Screen lastScreen;
     public final HeaderAndFooterLayout layout = new HeaderAndFooterLayout(this);
@@ -39,6 +41,16 @@ public class FilteredKeysConfigScreen extends Screen {
     @Override
     protected void init() {
         this.layout.addTitleHeader(this.title, this.font);
+        this.layout.addToHeader(Button.builder(conflictCheckMessage(), button -> {
+            KeyFilterConfig config = KeyFilterConfig.get();
+            config.checkKeyConflicts = !config.checkKeyConflicts;
+            button.setMessage(conflictCheckMessage());
+            KeyFilterConfig.save();
+        }).width(CONFLICT_CHECK_BTN_WIDTH).build(), settings -> settings
+            .alignHorizontallyRight()
+            .alignVerticallyBottom()
+            .paddingRight(HEADER_PADDING)
+            .paddingBottom(6));
         this.list = this.layout.addToContents(new HiddenKeysList(this.minecraft, this));
         LinearLayout footer = this.layout.addToFooter(LinearLayout.horizontal().spacing(FOOTER_BTN_SPACING));
         this.resetLockedButton = footer.addChild(Button.builder(
@@ -61,6 +73,14 @@ public class FilteredKeysConfigScreen extends Screen {
         this.repositionElements();
     }
 
+    private static Component conflictCheckMessage() {
+        return Component.translatable("gui.keyfilter.button.check_key_conflicts", Component.translatable(
+            KeyFilterConfig.get().checkKeyConflicts
+                ? "options.on"
+                : "options.off"
+        ));
+    }
+
     private void resetSet(Set<String> set) {
         set.clear();
         KeyFilterConfig.save();
@@ -69,6 +89,9 @@ public class FilteredKeysConfigScreen extends Screen {
 
     @Override
     protected void repositionElements() {
+        boolean narrowHeader = this.width < this.font.width(this.title)
+            + 2 * (CONFLICT_CHECK_BTN_WIDTH + HEADER_PADDING * 2);
+        this.layout.setHeaderHeight(narrowHeader ? 60 : HeaderAndFooterLayout.DEFAULT_HEADER_AND_FOOTER_HEIGHT);
         this.layout.arrangeElements();
         if (this.list != null) {
             this.list.updateSize(this.width, this.layout);
