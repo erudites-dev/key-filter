@@ -21,6 +21,6 @@ config="keyfilter.mixins.json"
 [[dependencies.keyfilter]]
 modId="minecraft"
 type="required"
-versionRange="[${minecraft_version},)"
+versionRange="${minecraft_version_maven}"
 ordering="NONE"
 side="CLIENT"
