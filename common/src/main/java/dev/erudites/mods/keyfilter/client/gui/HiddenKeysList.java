@@ -81,7 +81,6 @@ public class HiddenKeysList extends ContainerObjectSelectionList<HiddenKeysList.
                 name,
                 HiddenKeysList.this.minecraft.font,
                 false,
-                false,
                 0
             );
         }

@@ -3,16 +3,16 @@ import org.gradle.api.Project
 object BuildConfig {
     val JAVA_VERSION: Int = 21
 
-    val MINECRAFT_VERSION_RANGE: String = ">=1.21.6 <1.21.9" // range: ">=26.1 <27.1"
-    val MINECRAFT_PUBLISH_END_OVERRIDE: String? = "1.21.8"
+    val MINECRAFT_VERSION_RANGE: String = ">=1.21.4 <1.21.6" // range: ">=26.1 <27.1"
+    val MINECRAFT_PUBLISH_END_OVERRIDE: String? = "1.21.5"
 
-    val MINECRAFT_VERSION: String = "1.21.8"
-    val NEOFORGE_VERSION: String = "21.8.57"
+    val MINECRAFT_VERSION: String = "1.21.5"
+    val NEOFORGE_VERSION: String = "21.5.101"
     val FABRIC_LOADER_VERSION: String = "0.19.2"
-    val FABRIC_API_VERSION: String = "0.129.0+1.21.8"
-    val FABRIC_API_VERSION_MIN: String = "0.128.2"
+    val FABRIC_API_VERSION: String = "0.128.2+1.21.5"
+    val FABRIC_API_VERSION_MIN: String = "0.119.4"
 
-    val MODMENU_VERSION: String = "15.0.2"
+    val MODMENU_VERSION: String = "14.0.1"
 
     // https://semver.org/
     var MOD_VERSION: String = "0.1.3"
