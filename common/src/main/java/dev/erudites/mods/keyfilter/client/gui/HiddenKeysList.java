@@ -61,7 +61,7 @@ public class HiddenKeysList extends ContainerObjectSelectionList<HiddenKeysList.
     }
 
     @Override
-    protected int scrollBarX() {
+    protected int getScrollbarPosition() {
         return this.width / 2 + 170 + 10;
     }
 
@@ -202,7 +202,7 @@ public class HiddenKeysList extends ContainerObjectSelectionList<HiddenKeysList.
         }
 
         private void positionButtons(int top) {
-            int disableBtnX = HiddenKeysList.this.scrollBarX() - this.disableButton.getWidth() - SCROLLBAR_PADDING;
+            int disableBtnX = HiddenKeysList.this.getScrollbarPosition() - this.disableButton.getWidth() - SCROLLBAR_PADDING;
             int hideBtnX = disableBtnX - this.hideButton.getWidth() - BTN_GAP;
             int lockBtnX = hideBtnX - this.lockButton.getWidth() - BTN_GAP;
             int changeBtnX = lockBtnX - this.changeButton.getWidth() - BTN_GAP;
