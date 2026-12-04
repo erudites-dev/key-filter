@@ -2,7 +2,7 @@ package dev.erudites.mods.keyfilter.client.gui;
 
 import dev.erudites.mods.keyfilter.client.config.KeyFilterConfig;
 import net.minecraft.ChatFormatting;
-import net.minecraft.util.Util;
+import net.minecraft.Util;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -76,10 +76,14 @@ public class HiddenKeysList extends ContainerObjectSelectionList<HiddenKeysList.
         private final FocusableTextWidget categoryName;
 
         CategoryEntry(Component name) {
-            this.categoryName = FocusableTextWidget.builder(name, HiddenKeysList.this.minecraft.font)
-                .alwaysShowBorder(false)
-                .backgroundFill(FocusableTextWidget.BackgroundFill.ON_FOCUS)
-                .build();
+            this.categoryName = new FocusableTextWidget(
+                HiddenKeysList.this.getRowWidth(),
+                name,
+                HiddenKeysList.this.minecraft.font,
+                false,
+                FocusableTextWidget.BackgroundFill.ON_FOCUS,
+                0
+            );
         }
 
         @Override

@@ -1,7 +1,7 @@
 package dev.erudites.mods.keyfilter.client;
 
 import dev.erudites.mods.keyfilter.client.config.KeyFilterConfig;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -18,7 +18,7 @@ public final class KeyFilterClientMod {
         KeyFilterConfig.initialize(configDir);
     }
 
-    public static Identifier id(String path) {
-        return Identifier.fromNamespaceAndPath(MODID, path);
+    public static ResourceLocation id(String path) {
+        return ResourceLocation.fromNamespaceAndPath(MODID, path);
     }
 }
