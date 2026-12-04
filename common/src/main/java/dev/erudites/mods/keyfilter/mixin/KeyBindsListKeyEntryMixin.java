@@ -30,7 +30,7 @@ abstract class KeyBindsListKeyEntryMixin {
         )
     )
     private boolean keyfilter$suppressConflictHighlight(boolean original) {
-        return false;
+        return original && KeyFilterConfig.get().checkKeyConflicts;
     }
 
     @Inject(method = "refreshEntry", at = @At("TAIL"))

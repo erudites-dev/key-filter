@@ -20,6 +20,7 @@ public final class KeyFilterConfig {
     private static KeyFilterConfig instance;
     private static Path configFile;
 
+    public boolean checkKeyConflicts = true;
     public final Set<String> lockedKeys = new HashSet<>();
     public final Set<String> hiddenKeys = new HashSet<>();
     public final Set<String> disabledKeys = new HashSet<>();
