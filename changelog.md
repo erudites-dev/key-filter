@@ -1,9 +1,9 @@
 ### Requirements
 - Java 25
-- Minecraft 26.3
-- Fabric loader 0.19.5
-- Fabric API 0.160.5+26.3
-- NeoForge 26.3.x
+- Minecraft 26.4
+- Fabric loader 0.20.1
+- Fabric API 0.169.2+26.4
+- NeoForge 26.4.x
 
 ### Changes (0.1.3)
-- Added an option for key conflict checks
+- Updated to Minecraft 26.4
