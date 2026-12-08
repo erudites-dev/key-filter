@@ -83,12 +83,12 @@ public class HiddenKeysList extends ContainerObjectSelectionList<HiddenKeysList.
         }
 
         @Override
-        public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
+        public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
             this.categoryName.setPosition(
                 HiddenKeysList.this.width / 2 - this.categoryName.getWidth() / 2,
                 this.getContentBottom() - this.categoryName.getHeight()
             );
-            this.categoryName.extractRenderState(graphics, mouseX, mouseY, a);
+            this.categoryName.extractRenderState(graphics);
         }
 
         @Override
@@ -168,12 +168,12 @@ public class HiddenKeysList extends ContainerObjectSelectionList<HiddenKeysList.
         }
 
         @Override
-        public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
+        public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
             this.positionButtons();
             int textMaxWidth = this.changeButton.getX() - this.getContentX() - BTN_GAP * 2;
-            this.drawKeyName(graphics, mouseX, mouseY, textMaxWidth);
+            this.drawKeyName(graphics, textMaxWidth);
             this.updateChangeButtonMessage();
-            this.renderButtons(graphics, mouseX, mouseY, a);
+            this.renderButtons(graphics);
         }
 
         private void positionButtons() {
@@ -188,7 +188,7 @@ public class HiddenKeysList extends ContainerObjectSelectionList<HiddenKeysList.
             this.changeButton.setPosition(changeBtnX, buttonY);
         }
 
-        private void drawKeyName(GuiGraphicsExtractor graphics, int mouseX, int mouseY, int maxWidth) {
+        private void drawKeyName(GuiGraphicsExtractor graphics, int maxWidth) {
             MutableComponent displayName = Component.translatable(this.key.getName());
             int textColor = TEXT_COLOR_DEFAULT;
             if (this.isDisabled()) {
@@ -210,6 +210,8 @@ public class HiddenKeysList extends ContainerObjectSelectionList<HiddenKeysList.
             }
             int bottom = top + this.getHeight();
             graphics.enableScissor(left, top, left + maxWidth, bottom);
+            int mouseX = graphics.mouseX();
+            int mouseY = graphics.mouseY();
             boolean isHoveringText = mouseX >= left && mouseX <= left + maxWidth && mouseY >= top && mouseY <= bottom;
             if (isHoveringText && !this.wasHoveringText) {
                 this.hoverStartTime = Util.getMillis();
@@ -270,11 +272,11 @@ public class HiddenKeysList extends ContainerObjectSelectionList<HiddenKeysList.
             return false;
         }
 
-        private void renderButtons(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-            this.disableButton.extractRenderState(graphics, mouseX, mouseY, a);
-            this.hideButton.extractRenderState(graphics, mouseX, mouseY, a);
-            this.lockButton.extractRenderState(graphics, mouseX, mouseY, a);
-            this.changeButton.extractRenderState(graphics, mouseX, mouseY, a);
+        private void renderButtons(GuiGraphicsExtractor graphics) {
+            this.disableButton.extractRenderState(graphics);
+            this.hideButton.extractRenderState(graphics);
+            this.lockButton.extractRenderState(graphics);
+            this.changeButton.extractRenderState(graphics);
         }
 
         @Override

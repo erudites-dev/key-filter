@@ -99,12 +99,12 @@ public class FilteredKeysConfigScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
         KeyFilterConfig config = KeyFilterConfig.get();
         this.resetLockedButton.active = !config.lockedKeys.isEmpty();
         this.resetHiddenButton.active = !config.hiddenKeys.isEmpty();
         this.resetDisabledButton.active = !config.disabledKeys.isEmpty();
-        super.extractRenderState(graphics, mouseX, mouseY, a);
+        super.extractRenderState(graphics);
     }
 
     @Override
